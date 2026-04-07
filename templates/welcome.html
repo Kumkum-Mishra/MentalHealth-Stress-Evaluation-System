@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Mental Health Assessment{% endblock %}
+
+{% block content %}
+<style>
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+    
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+    
+    @keyframes gradient {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+    
+    .animate-fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+    
+    .animate-pulse-slow {
+        animation: pulse 3s ease-in-out infinite;
+    }
+    
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    .gradient-animated {
+        background: linear-gradient(-45deg, #3b82f6, #10b981, #8b5cf6, #ec4899);
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+    }
+    
+    .card-hover {
+        transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    
+    .input-focus:focus {
+        transform: scale(1.02);
+        box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+    }
+    
+    .counter {
+        font-variant-numeric: tabular-nums;
+    }
+</style>
+
+<div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 py-12 px-4 relative overflow-hidden">
+    <!-- Animated background elements -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float"></div>
+        <div class="absolute top-40 right-10 w-72 h-72 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float" style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-20 left-1/2 w-72 h-72 bg-green-200 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float" style="animation-delay: 2s;"></div>
+    </div>
+    
+    <div class="max-w-6xl mx-auto relative z-10">
+        <div class="text-center mb-12 animate-fade-in-up">
+            <div class="flex justify-center mb-6">
+                <div class="bg-blue-600 p-4 rounded-full shadow-lg animate-pulse-slow cursor-pointer hover:scale-110 transition-transform duration-300">
+                    <i class="fas fa-brain text-white text-6xl"></i>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold text-gray-800 mb-4 animate-fade-in-up" style="animation-delay: 0.2s;">
+                Mental Health & Stress Check
+            </h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto animate-fade-in-up" style="animation-delay: 0.4s;" id="dynamicGreeting">
+                <!-- Dynamic greeting will be inserted here -->
+            </p>
+            <p class="text-lg text-gray-500 mt-2 animate-fade-in-up" style="animation-delay: 0.6s;">
+                Check your stress levels and get personalized tips to feel better and improve your well-being
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-blue-500 card-hover animate-fade-in-up" style="animation-delay: 0.3s;">
+                <div class="flex justify-center mb-4">
+                    <div class="bg-blue-100 p-3 rounded-full hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-chart-line text-blue-600 text-3xl"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2 text-center">
+                    Comprehensive Assessment
+                </h3>
+                <p class="text-gray-600 text-center">
+                    <span class="counter font-bold text-blue-600 text-2xl" id="questionCount">15</span> questions based on real Kaggle mental health dataset features
+                </p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-green-500 card-hover animate-fade-in-up" style="animation-delay: 0.5s;">
+                <div class="flex justify-center mb-4">
+                    <div class="bg-green-100 p-3 rounded-full hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-arrow-trend-up text-green-600 text-3xl"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2 text-center">
+                    ML-Powered Predictions
+                </h3>
+                <p class="text-gray-600 text-center">
+                    Advanced ML model (97.04% accuracy) trained on 290K+ real mental health samples provides accurate stress level predictions
+                </p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-purple-500 card-hover animate-fade-in-up" style="animation-delay: 0.7s;">
+                <div class="flex justify-center mb-4">
+                    <div class="bg-purple-100 p-3 rounded-full hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-shield-alt text-purple-600 text-3xl"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2 text-center">
+                    Private & Secure
+                </h3>
+                <p class="text-gray-600 text-center">
+                    Your responses are confidential and used solely for generating your health report
+                </p>
+            </div>
+        </div>
+
+        <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-8 animate-fade-in-up" style="animation-delay: 0.8s;">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Ready to Begin?</h2>
+                <p class="text-gray-600">
+                    Start your mental health assessment journey. It takes only <span class="font-semibold text-blue-600">3-5 minutes</span>.
+                </p>
+                <div class="mt-4 flex items-center gap-2 text-sm text-gray-500">
+                    <i class="fas fa-clock"></i>
+                    <span>Estimated time: <span id="estimatedTime">5</span> minutes</span>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('start') }}" class="space-y-6" id="startForm">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
+                        Your Name (Optional)
+                    </label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your name"
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-all input-focus"
+                        oninput="updateButtonState()"
+                    />
+                    <p class="text-sm text-gray-500 mt-1">
+                        <i class="fas fa-user-secret"></i> You can remain anonymous if you prefer
+                    </p>
+                </div>
+
+                <button
+                    type="submit"
+                    id="startButton"
+                    class="w-full bg-blue-600 text-white py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition-all shadow-md hover:shadow-xl transform hover:scale-105 flex items-center justify-center gap-2 relative overflow-hidden group"
+                >
+                    <span class="relative z-10 flex items-center gap-2">
+                        <i class="fas fa-brain"></i>
+                        <span>Start Assessment</span>
+                    </span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-700 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </button>
+            </form>
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="w-full mt-4 bg-white border-2 border-gray-300 text-gray-700 py-3 rounded-lg font-medium hover:bg-gray-50 hover:border-blue-300 transition-all flex items-center justify-center gap-2 block text-center card-hover"
+            >
+                <i class="fas fa-clock"></i>
+                View Past Assessments
+            </a>
+        </div>
+
+        <div class="mt-12 gradient-animated rounded-lg shadow-lg p-8 text-white animate-fade-in-up" style="animation-delay: 1s;">
+            <h2 class="text-2xl font-bold mb-4 text-center">What You'll Discover</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="flex items-start gap-3 hover:bg-white/10 p-3 rounded-lg transition-all cursor-pointer">
+                    <i class="fas fa-brain text-2xl flex-shrink-0 mt-1"></i>
+                    <div>
+                        <h3 class="font-semibold mb-1">Stress Level Classification</h3>
+                        <p class="text-blue-50">
+                            Understand whether you're in Low, Moderate, or High stress range
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 hover:bg-white/10 p-3 rounded-lg transition-all cursor-pointer">
+                    <i class="fas fa-heart text-2xl flex-shrink-0 mt-1"></i>
+                    <div>
+                        <h3 class="font-semibold mb-1">Key Stress Factors</h3>
+                        <p class="text-blue-50">
+                            Identify specific areas that contribute to your stress levels
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 hover:bg-white/10 p-3 rounded-lg transition-all cursor-pointer">
+                    <i class="fas fa-chart-line text-2xl flex-shrink-0 mt-1"></i>
+                    <div>
+                        <h3 class="font-semibold mb-1">Health Impact Analysis</h3>
+                        <p class="text-blue-50">
+                            Learn how stress affects your physical and mental health
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 hover:bg-white/10 p-3 rounded-lg transition-all cursor-pointer">
+                    <i class="fas fa-arrow-trend-up text-2xl flex-shrink-0 mt-1"></i>
+                    <div>
+                        <h3 class="font-semibold mb-1">Personalized Action Plan</h3>
+                        <p class="text-blue-50">
+                            Receive dynamic recommendations tailored to your specific needs
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Dynamic greeting based on time of day
+    function getGreeting() {
+        const hour = new Date().getHours();
+        let greeting = "Welcome!";
+        
+        if (hour < 12) {
+            greeting = "Good Morning! Ready to start your day with better mental health?";
+        } else if (hour < 17) {
+            greeting = "Good Afternoon! Take a moment to check in with yourself.";
+        } else {
+            greeting = "Good Evening! End your day by understanding your well-being.";
+        }
+        
+        return greeting;
+    }
+    
+    // Animated counter for questions
+    function animateCounter(element, target, duration = 2000) {
+        let start = 0;
+        const increment = target / (duration / 16);
+        const timer = setInterval(() => {
+            start += increment;
+            if (start >= target) {
+                element.textContent = target;
+                clearInterval(timer);
+            } else {
+                element.textContent = Math.floor(start);
+            }
+        }, 16);
+    }
+    
+    // Update button state
+    function updateButtonState() {
+        const nameInput = document.getElementById('name');
+        const startButton = document.getElementById('startButton');
+        if (nameInput.value.trim().length > 0) {
+            startButton.classList.add('ring-2', 'ring-blue-300');
+        } else {
+            startButton.classList.remove('ring-2', 'ring-blue-300');
+        }
+    }
+    
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set dynamic greeting
+        const greetingElement = document.getElementById('dynamicGreeting');
+        if (greetingElement) {
+            greetingElement.textContent = getGreeting();
+        }
+        
+        // Animate question counter
+        const questionCount = document.getElementById('questionCount');
+        if (questionCount) {
+            animateCounter(questionCount, 15, 1500);
+        }
+        
+        // Add form validation feedback
+        const nameInput = document.getElementById('name');
+        if (nameInput) {
+            nameInput.addEventListener('focus', function() {
+                this.parentElement.classList.add('ring-2', 'ring-blue-200', 'rounded-lg', 'p-2');
+            });
+            
+            nameInput.addEventListener('blur', function() {
+                this.parentElement.classList.remove('ring-2', 'ring-blue-200', 'rounded-lg', 'p-2');
+            });
+        }
+        
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // Add intersection observer for fade-in animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all animated elements
+        document.querySelectorAll('.animate-fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+    });
+</script>
+{% endblock %}

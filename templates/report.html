@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block title %}Assessment Report - Mental Health{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 py-12 px-4">
+    <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-8 no-print">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                Your Stress Assessment Results
+            </h1>
+            <p class="text-gray-600">
+                {% if user_name and user_name != 'Anonymous' %}
+                    Results for {{ user_name }}
+                {% else %}
+                    Your Personal Results
+                {% endif %}
+            </p>
+            <p class="text-sm text-gray-500 mt-1">
+                {{ date }}
+            </p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-6 border-4
+            {% if analysis.level == 'Low Stress' %}border-green-200 bg-green-50
+            {% elif analysis.level == 'Moderate Stress' %}border-yellow-200 bg-yellow-50
+            {% else %}border-red-200 bg-red-50{% endif %}">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-4">
+                    <div class="
+                        {% if analysis.level == 'Low Stress' %}text-green-600 bg-green-50 border-green-200
+                        {% elif analysis.level == 'Moderate Stress' %}text-yellow-600 bg-yellow-50 border-yellow-200
+                        {% else %}text-red-600 bg-red-50 border-red-200{% endif %}
+                        p-3 rounded-lg border-2">
+                        {% if analysis.level == 'Low Stress' %}
+                            <i class="fas fa-check-circle text-4xl"></i>
+                        {% elif analysis.level == 'Moderate Stress' %}
+                            <i class="fas fa-exclamation-triangle text-4xl"></i>
+                        {% else %}
+                            <i class="fas fa-exclamation-circle text-4xl"></i>
+                        {% endif %}
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800">{{ analysis.level }}</h2>
+                        <p class="text-gray-600">Your Stress Score: {{ analysis.score }} out of 45</p>
+                        {% if analysis.method == 'ml_model' and analysis.confidence %}
+                        <div class="mt-2 p-2 bg-blue-50 rounded-lg border border-blue-200">
+                            <p class="text-xs text-blue-600">
+                                <i class="fas fa-check-circle"></i> Analysis based on advanced AI trained on thousands of real cases
+                            </p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="px-4 py-2 rounded-lg border-2
+                    {% if analysis.level == 'Low Stress' %}text-green-600 bg-green-50 border-green-200
+                    {% elif analysis.level == 'Moderate Stress' %}text-yellow-600 bg-yellow-50 border-yellow-200
+                    {% else %}text-red-600 bg-red-50 border-red-200{% endif %}">
+                    <p class="text-sm font-semibold">
+                        {% if analysis.riskStatus == 'Immediate Attention Required' %}
+                            Needs Immediate Care
+                        {% elif analysis.riskStatus == 'Needs Attention' %}
+                            Needs Attention
+                        {% else %}
+                            You're Doing Well
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                        <i class="fas fa-exclamation-circle text-orange-500"></i>
+                        What's Affecting You
+                    </h3>
+                    <ul class="space-y-2">
+                        {% for factor in analysis.keyFactors %}
+                        <li class="flex items-start gap-2 text-gray-700">
+                            <span class="text-orange-500 mt-1">•</span>
+                            <span>{{ factor }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                        <i class="fas fa-heart text-red-500"></i>
+                        How This Affects You
+                    </h3>
+                    <ul class="space-y-2">
+                        {% for impact in analysis.healthImpact %}
+                        <li class="flex items-start gap-2 text-gray-700">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span>{{ impact }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        {% if analysis.dimensions %}
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Stress Dimensions</h2>
+            <p class="text-gray-600 mb-6">Your responses are broken into core areas so you can see what is driving stress.</p>
+
+            <div class="grid md:grid-cols-2 gap-4 mb-6">
+                {% for dimension_name, dimension_data in analysis.dimensions.items() %}
+                <div class="border rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-semibold text-gray-800">{{ dimension_name }}</h3>
+                        <span class="text-sm px-2 py-1 rounded-full border
+                            {% if dimension_data.level == 'Low' %}text-green-700 bg-green-50 border-green-200
+                            {% elif dimension_data.level == 'Moderate' %}text-yellow-700 bg-yellow-50 border-yellow-200
+                            {% elif dimension_data.level == 'High' %}text-orange-700 bg-orange-50 border-orange-200
+                            {% else %}text-red-700 bg-red-50 border-red-200{% endif %}">
+                            {{ dimension_data.level }}
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2">{{ dimension_data.score }} / {{ dimension_data.maxScore }} ({{ dimension_data.percentage }}%)</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="h-2 rounded-full
+                            {% if dimension_data.level == 'Low' %}bg-green-500
+                            {% elif dimension_data.level == 'Moderate' %}bg-yellow-500
+                            {% elif dimension_data.level == 'High' %}bg-orange-500
+                            {% else %}bg-red-500{% endif %}"
+                            style="width: {{ dimension_data.percentage }}%"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% if analysis.topContributors %}
+            <div class="mb-4">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Top Contributing Factors</h3>
+                <ul class="space-y-2">
+                    {% for factor in analysis.topContributors %}
+                    <li class="flex items-start justify-between gap-3 text-gray-700 border rounded-lg p-3">
+                        <div>
+                            <p class="font-medium">{{ factor.label }}</p>
+                            <p class="text-sm text-gray-500">Dimension: {{ factor.dimension }}</p>
+                        </div>
+                        <span class="text-sm font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-1 rounded">Impact {{ factor.impact }}%</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if analysis.trend %}
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <p class="text-sm text-blue-800">
+                    <span class="font-semibold">Trend: {{ analysis.trend.status }}</span>
+                    {% if analysis.trend.delta != 0 %}
+                        ({{ '+' if analysis.trend.delta > 0 else '' }}{{ analysis.trend.delta }} points)
+                    {% endif %}
+                    — {{ analysis.trend.message }}
+                </p>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-6">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">
+                    Recommendations to Improve
+                </h2>
+                <p class="text-gray-600">
+                    Based on your responses, here are personalized suggestions to help you feel better and improve your well-being
+                </p>
+            </div>
+
+            <div class="space-y-6">
+                {% for rec in recommendations %}
+                <div class="border-l-4 border-blue-500 pl-6 py-2">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                        <span class="text-blue-600">
+                            {% if rec.icon == 'brain' %}
+                                <i class="fas fa-brain"></i>
+                            {% elif rec.icon == 'activity' %}
+                                <i class="fas fa-running"></i>
+                            {% elif rec.icon == 'users' %}
+                                <i class="fas fa-users"></i>
+                            {% elif rec.icon == 'heart' %}
+                                <i class="fas fa-heart"></i>
+                            {% else %}
+                                <i class="fas fa-check-circle"></i>
+                            {% endif %}
+                        </span>
+                        {{ rec.category }}
+                    </h3>
+                    <ul class="space-y-2">
+                        {% for suggestion in rec.suggestions %}
+                        <li class="flex items-start gap-3 text-gray-700">
+                            <i class="fas fa-check-circle text-green-500 flex-shrink-0 mt-0.5"></i>
+                            <span>{{ suggestion }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-lg p-6 mb-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Important Note</h3>
+            <p class="text-gray-700">
+                This assessment is designed for educational and self-awareness purposes. It is not a substitute
+                for professional medical advice, diagnosis, or treatment. If you're experiencing severe stress,
+                anxiety, or depression, please consult with a qualified mental health professional.
+            </p>
+        </div>
+
+        <div class="flex gap-4 justify-center no-print">
+            <a
+                href="{{ url_for('start_new') }}"
+                class="flex items-center gap-2 px-6 py-3 bg-white border-2 border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition-all shadow-md"
+            >
+                <i class="fas fa-home"></i>
+                Back to Home
+            </a>
+            <button
+                onclick="window.print()"
+                class="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-all shadow-md"
+            >
+                <i class="fas fa-download"></i>
+                Download Report
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
